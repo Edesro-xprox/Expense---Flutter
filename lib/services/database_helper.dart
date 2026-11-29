@@ -152,7 +152,7 @@ class DatabaseHelper {
   }
 
   Future<void> _changeAccountAmount(
-    TransactionExecutor txn,
+    DatabaseExecutor txn,
     String? accountId,
     double delta,
   ) async {
