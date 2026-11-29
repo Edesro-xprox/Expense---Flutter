@@ -1,4 +1,3 @@
-import 'package:expense_managment/models/account.dart';
 import 'package:expense_managment/models/category.dart';
 import 'package:expense_managment/models/transaction.dart';
 import 'package:expense_managment/services/database_helper.dart';
