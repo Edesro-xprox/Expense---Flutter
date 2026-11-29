@@ -1,9 +1,11 @@
 import 'package:expense_managment/models/category.dart';
 import 'package:expense_managment/models/transaction.dart';
 import 'package:expense_managment/providers/category_provider.dart';
+import 'package:expense_managment/providers/account_provider.dart';
 import 'package:expense_managment/providers/transaction_provider.dart';
 import 'package:expense_managment/screens/category_form_screen.dart';
 import 'package:expense_managment/screens/category_screen.dart';
+import 'package:expense_managment/screens/account_screen.dart';
 import 'package:expense_managment/screens/summary_screen.dart';
 import 'package:expense_managment/screens/transaction_form_screen.dart';
 import 'package:expense_managment/screens/transaction_list.dart';
@@ -17,6 +19,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(create: (_) => TransactionProvider()),
         ChangeNotifierProvider(create: (_) => CategoryProvider()),
+        ChangeNotifierProvider(create: (_) => AccountProvider()),
       ],
       child: MyApp()
     )
@@ -101,6 +104,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/': (context) => SummaryScreen(),
         '/categories': (context) => const CategoryScreen(),
+        '/accounts': (context) => const AccountScreen(),
         '/history': (context) => TransactionHistoryScreen(),
         '/frmtransaction': (context) {
           final args = ModalRoute.of(context)!.settings.arguments as Map<String, dynamic>;
