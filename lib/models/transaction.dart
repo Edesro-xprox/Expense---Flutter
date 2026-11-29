@@ -1,6 +1,7 @@
 class Transaction {
   final String id;
   final String categoryId;
+  final String? accountId;
   final double amount;
   final String description;
   final DateTime date;
@@ -9,6 +10,7 @@ class Transaction {
   Transaction({
     required this.id,
     required this.categoryId,
+    this.accountId,
     required this.amount,
     this.description = '',
     required this.date,
@@ -19,6 +21,7 @@ class Transaction {
     return {
       'id': id,
       'category_id': categoryId,
+      'account_id': accountId,
       'amount': amount,
       'description': description,
       'date': date.toIso8601String(),
