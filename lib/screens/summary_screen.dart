@@ -2,6 +2,7 @@ import 'package:expense_managment/models/category.dart';
 import 'package:expense_managment/models/expense_data.dart';
 import 'package:expense_managment/models/transaction.dart';
 import 'package:expense_managment/providers/category_provider.dart';
+import 'package:expense_managment/providers/account_provider.dart';
 import 'package:expense_managment/providers/transaction_provider.dart';
 import 'package:expense_managment/widgets/expense_chart.dart';
 import 'package:flutter/material.dart';
@@ -24,6 +25,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
       context.read<TransactionProvider>().loadTransactions();
       context.read<TransactionProvider>().loadCategories();
       context.read<CategoryProvider>().loadCategories();
+      context.read<AccountProvider>().loadAccounts();
     });
   }
 
@@ -31,6 +33,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
   Widget build(BuildContext context) {
     final transactionProvider = context.watch<TransactionProvider>();
     final categoryProvider = context.watch<CategoryProvider>();
+    final accountProvider = context.watch<AccountProvider>();
     final colorScheme = Theme.of(context).colorScheme;
 
     final transactions = transactionProvider.transactions;
@@ -77,6 +80,14 @@ class _SummaryScreenState extends State<SummaryScreen> {
               },
             ),
             ListTile(
+              leading: const Icon(Icons.account_balance_wallet),
+              title: const Text('Mis Cuentas'),
+              onTap: () {
+                Navigator.pop(context);
+                Navigator.pushNamed(context, '/accounts');
+              },
+            ),
+            ListTile(
               leading: const Icon(Icons.swap_horiz),
               title: const Text('Transacciones'),
               onTap: () {
@@ -101,7 +112,7 @@ class _SummaryScreenState extends State<SummaryScreen> {
                 child: ListTile(
                   leading: Icon(Icons.arrow_upward_sharp, color: colorScheme.primary),
                   title: const Text('Ingresos'),
-                  subtitle: Text('S/$totalIncome'),
+                  subtitle: Text('S/${accountProvider.totalAmount.toStringAsFixed(2)}'),
                   onTap: () {
                     Navigator.pushNamed(context, '/frmtransaction', arguments: {
                       'transaction': null,
@@ -123,6 +134,45 @@ class _SummaryScreenState extends State<SummaryScreen> {
                     });
                   },
                 ),
+              ),
+              const SizedBox(height: 20),
+              const Text('Mis Cuentas', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 112,
+                child: accountProvider.accounts.isEmpty
+                    ? Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text('Aún no tienes cuentas registradas',
+                          style: TextStyle(color: colorScheme.onSurface.withOpacity(0.6))),
+                      )
+                    : ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: accountProvider.accounts.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 12),
+                        itemBuilder: (context, index) {
+                          final account = accountProvider.accounts[index];
+                          return SizedBox(
+                            width: 190,
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(14),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Text(account.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(fontWeight: FontWeight.w600)),
+                                    Text('S/ ${account.amount.toStringAsFixed(2)}',
+                                      style: TextStyle(color: colorScheme.primary, fontSize: 18,
+                                        fontWeight: FontWeight.bold)),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
               ),
               const SizedBox(height: 20),
               Card(
