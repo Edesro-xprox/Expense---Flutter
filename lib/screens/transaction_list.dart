@@ -1,6 +1,7 @@
 import 'package:expense_managment/models/category.dart';
 import 'package:expense_managment/models/transaction.dart';
 import 'package:expense_managment/providers/category_provider.dart';
+import 'package:expense_managment/providers/account_provider.dart';
 import 'package:expense_managment/providers/transaction_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -207,7 +208,9 @@ class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
                                 });
                           },
                           onLongPress: () {
-                            transactionProvider.removeTransaction(transaction.id);
+                            transactionProvider.removeTransaction(transaction.id).then((_) {
+                              if (context.mounted) context.read<AccountProvider>().loadAccounts();
+                            });
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
                                 content: Text('Transacción eliminada'),
