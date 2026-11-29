@@ -135,7 +135,7 @@ class DatabaseHelper {
   }
 
   Future<double> _transactionImpact(
-    TransactionExecutor txn,
+    DatabaseExecutor txn,
     Map<String, Object?> row,
   ) async {
     final categoryRows = await txn.query(
